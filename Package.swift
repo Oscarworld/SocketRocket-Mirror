@@ -6,45 +6,23 @@ import PackageDescription
 let package = Package(
     name: "SocketRocket",
     platforms: [
-        .iOS(.v11),
+        .iOS(.v12),
         .macOS(.v10_13),
-        .tvOS(.v11),
-        .visionOS(.v1)
+        .tvOS(.v12),
     ],
     products: [
         .library(
             name: "SocketRocket",
-            targets: ["SocketRocket"]
-        ),
+            type: .dynamic,
+            targets: ["SocketRocket"]),
     ],
+    dependencies: [],
     targets: [
         .target(
             name: "SocketRocket",
             path: "SocketRocket",
-            exclude: [
-                "Resources"
-            ],
-            sources: [
-                ".",
-                "Internal"
-            ],
-            publicHeadersPath: "include",
             cSettings: [
-                .headerSearchPath("."),
-                .headerSearchPath("Internal"),
-                .headerSearchPath("Internal/Delegate"),
-                .headerSearchPath("Internal/IOConsumer"),
-                .headerSearchPath("Internal/Proxy"),
-                .headerSearchPath("Internal/RunLoop"),
-                .headerSearchPath("Internal/Security"),
-                .headerSearchPath("Internal/Utilities")
-            ],
-            linkerSettings: [
-                .linkedLibrary("icucore"),
-                .linkedFramework("CFNetwork", .when(platforms: [.iOS, .tvOS])),
-                .linkedFramework("Security", .when(platforms: [.iOS, .macOS, .tvOS, .visionOS])),
-                .linkedFramework("CoreServices", .when(platforms: [.macOS]))
-            ]
-        )
+                .headerSearchPath("Internal/**"),
+            ]),
     ]
 )
